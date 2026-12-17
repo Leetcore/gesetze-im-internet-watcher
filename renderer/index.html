@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rechtsblick · Gesetze im Internet</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">§</div><div><strong>Rechtsblick</strong><span>Gesetze im Internet</span></div></div>
+    <div class="status-pill"><i></i> Verbindung hergestellt</div>
+    <button class="icon-button" id="aboutButton" title="Über Rechtsblick">?</button>
+  </header>
+  <main class="shell">
+    <aside class="sidebar">
+      <div class="eyebrow">Recherche</div>
+      <h1>Recht im Blick.</h1>
+      <p class="intro">Durchsuche die amtliche Sammlung und behalte wichtige Vorschriften im Auge.</p>
+      <div class="side-nav">
+        <button class="nav-item active" data-view="search"><span class="nav-icon">⌕</span> Volltextsuche <kbd>⌘ K</kbd></button>
+        <button class="nav-item" data-view="watchlist"><span class="nav-icon">☆</span> Watchlist <b id="watchCount">0</b></button>
+      </div>
+      <div class="sidebar-note"><span class="note-icon">✦</span><div><strong>Automatisch aktuell</strong><p>Beim Öffnen eines Eintrags wird die aktuelle Fassung geprüft.</p></div></div>
+      <div class="side-footer">Datenquelle<br><a href="https://www.gesetze-im-internet.de" target="_blank">gesetze-im-internet.de ↗</a></div>
+    </aside>
+    <section class="workspace">
+      <div class="workspace-head">
+        <div><div class="eyebrow">Amtliche Recherche</div><h2 id="pageTitle">Volltextsuche</h2></div>
+        <button class="primary-button" id="saveButton" disabled><span>☆</span> Aktuellen Artikel speichern</button>
+      </div>
+      <div class="browser-frame">
+        <div class="browser-bar">
+          <button class="round-button" id="backButton" title="Zurück">‹</button><button class="round-button" id="forwardButton" title="Vorwärts">›</button><button class="round-button" id="reloadButton" title="Neu laden">↻</button>
+          <div class="address"><span class="lock">⌁</span><span id="addressText">www.gesetze-im-internet.de/volltextsuche.html</span></div>
+          <span class="browser-label">AMTLICHE QUELLE</span>
+        </div>
+        <webview id="lawBrowser" src="https://www.gesetze-im-internet.de/volltextsuche.html"></webview>
+        <div class="offline-hint" id="offlineHint"><strong>Die amtliche Seite wird geladen …</strong><span>Für die Recherche ist eine Internetverbindung erforderlich.</span></div>
+      </div>
+    </section>
+    <aside class="watch-panel" id="watchPanel">
+      <div class="panel-head"><div><div class="eyebrow">Deine Auswahl</div><h3>Watchlist <span id="panelCount">0</span></h3></div><button class="close-panel" id="closePanel">×</button></div>
+      <div id="watchItems" class="watch-items"></div>
+      <div class="empty-watch" id="emptyWatch"><div class="empty-icon">☆</div><strong>Noch nichts gespeichert</strong><p>Öffne einen Artikel in der Suche und speichere ihn, um Änderungen zu verfolgen.</p></div>
+    </aside>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
